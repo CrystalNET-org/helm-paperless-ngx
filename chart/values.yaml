@@ -278,6 +278,9 @@ config:
   consumer:
     # -- let the consumer recurse into subdirectories for new documents
     recursive: true
+    # -- consumption directory inside the container. Empty: `/mnt/library/consume`
+    #    with mediaVolume, `/var/paperless/consume` otherwise
+    dir: ""
   database:
     # -- type can either be mariadb, postgresql or sqlite
     type: postgresql
@@ -298,6 +301,30 @@ config:
       user: paperless-user
       # -- mariadb password to use for our connection
       pass: password
+    # -- external PostgreSQL, used when type is postgresql and `postgresql.enabled`
+    #    is false (e.g. a Crunchy PGO PostgresCluster)
+    # @default -- See [values.yaml](./values.yaml)
+    postgresql:
+      # -- hostname of the external PostgreSQL server
+      host: ""
+      # -- port to connect to
+      port: 5432
+      # -- database name
+      name: paperless
+      # -- user to connect as
+      user: paperless
+      # -- password (ignored when existingSecret is set)
+      password: ""
+      # -- existing secret with the connection settings, e.g. the user secret of a
+      #    PGO PostgresCluster (`<cluster>-pguser-<user>`); overrides host/port/name/user/password
+      existingSecret: ""
+      # -- keys inside existingSecret (defaults match PGO user secrets)
+      secretKeys:
+        host: host
+        port: port
+        dbname: dbname
+        user: user
+        password: password
   # -- Url where paperless is reachable via browser (including http(s)://)
   paperless_url: "https://paperless.domain"
   # -- Languages to be used for ocr (only pre-installed languages are supported)

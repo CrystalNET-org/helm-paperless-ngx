@@ -146,6 +146,49 @@ Create chart environment and make it reusable
     secretKeyRef:
       name: {{ printf "%s-postgresql" .Release.Name | quote }}
       key: password
+{{- else if and (eq .Values.config.database.type "postgresql") (or .Values.config.database.postgresql.host .Values.config.database.postgresql.existingSecret) }}
+{{- with .Values.config.database.postgresql }}
+- name: PAPERLESS_DBENGINE
+  value: "postgresql"
+{{- if .existingSecret }}
+- name: PAPERLESS_DBHOST
+  valueFrom:
+    secretKeyRef:
+      name: {{ .existingSecret | quote }}
+      key: {{ .secretKeys.host | quote }}
+- name: PAPERLESS_DBPORT
+  valueFrom:
+    secretKeyRef:
+      name: {{ .existingSecret | quote }}
+      key: {{ .secretKeys.port | quote }}
+- name: PAPERLESS_DBNAME
+  valueFrom:
+    secretKeyRef:
+      name: {{ .existingSecret | quote }}
+      key: {{ .secretKeys.dbname | quote }}
+- name: PAPERLESS_DBUSER
+  valueFrom:
+    secretKeyRef:
+      name: {{ .existingSecret | quote }}
+      key: {{ .secretKeys.user | quote }}
+- name: PAPERLESS_DBPASS
+  valueFrom:
+    secretKeyRef:
+      name: {{ .existingSecret | quote }}
+      key: {{ .secretKeys.password | quote }}
+{{- else }}
+- name: PAPERLESS_DBHOST
+  value: {{ .host | quote }}
+- name: PAPERLESS_DBPORT
+  value: {{ .port | quote }}
+- name: PAPERLESS_DBNAME
+  value: {{ .name | quote }}
+- name: PAPERLESS_DBUSER
+  value: {{ .user | quote }}
+- name: PAPERLESS_DBPASS
+  value: {{ .password | quote }}
+{{- end }}
+{{- end }}
 {{- else }}
 - name: PAPERLESS_DBENGINE
   value: ""
@@ -158,7 +201,9 @@ Create chart environment and make it reusable
 - name: PAPERLESS_CONSUMER_RECURSIVE
   value: {{ .Values.config.consumer.recursive | quote }}
 - name: PAPERLESS_CONSUMPTION_DIR
-{{- if .Values.mediaVolume.enabled }}
+{{- if .Values.config.consumer.dir }}
+  value: {{ .Values.config.consumer.dir | quote }}
+{{- else if .Values.mediaVolume.enabled }}
   value: "/mnt/library/consume"
 {{- else }}
   value: "/var/paperless/consume"

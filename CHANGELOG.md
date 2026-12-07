@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.24](https://github.com/CrystalNET-org/helm-paperless-ngx/releases/tag/0.2.24) - 2026-12-07
+
+### ❤️ Thanks to all contributors! ❤️
+
+@Psych0D0g
+
+### Misc
+
+- feat: external PostgreSQL support (e.g. Crunchy PGO) and mediaVolume without Bitnami common ([7cb1c1b](https://github.com/CrystalNET-org/helm-paperless-ngx/commit/7cb1c1b85577b5d9de7f12d524baf417a37e3e26))
+
 ## [0.2.23](https://github.com/CrystalNET-org/helm-paperless-ngx/releases/tag/0.2.23) - 2026-07-08
 
 ### ❤️ Thanks to all contributors! ❤️
